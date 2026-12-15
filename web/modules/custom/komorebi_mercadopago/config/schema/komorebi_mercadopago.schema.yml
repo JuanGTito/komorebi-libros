@@ -1,0 +1,6 @@
+commerce_payment.commerce_payment_gateway.plugin.komorebi_mercadopago:
+  type: commerce_payment_gateway_configuration
+  mapping:
+    public_base_url:
+      type: string
+      label: 'Origen público HTTPS de la tienda'

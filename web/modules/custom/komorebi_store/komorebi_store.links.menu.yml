@@ -1,0 +1,5 @@
+komorebi_store.settings:
+  title: 'Komorebi · n8n y WhatsApp'
+  description: 'Configurar el asistente y el enlace de WhatsApp.'
+  route_name: komorebi_store.settings
+  parent: system.admin_config_services

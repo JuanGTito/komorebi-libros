@@ -1,0 +1,5 @@
+<?php
+
+function komorebi_mercadopago_theme($existing, $type, $theme, $path): array {
+  return ['komorebi_payment_status' => ['variables' => ['paid' => FALSE, 'status' => 'pending', 'order_id' => NULL]]];
+}

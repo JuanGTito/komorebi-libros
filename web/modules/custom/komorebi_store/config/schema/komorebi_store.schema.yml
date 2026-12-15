@@ -1,0 +1,10 @@
+komorebi_store.settings:
+  type: config_object
+  label: 'Integraciones Komorebi'
+  mapping:
+    webhook_url:
+      type: string
+      label: 'Webhook HTTPS n8n'
+    whatsapp_number:
+      type: string
+      label: 'Número de WhatsApp'

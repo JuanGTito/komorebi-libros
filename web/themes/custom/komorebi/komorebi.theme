@@ -1,0 +1,7 @@
+<?php
+
+function komorebi_preprocess_page(&$variables): void {
+  $variables['store_user'] = \Drupal::currentUser();
+  $number = \Drupal::config('komorebi_store.settings')->get('whatsapp_number');
+  $variables['whatsapp_number'] = preg_replace('/\D/', '', $number ?? '');
+}
