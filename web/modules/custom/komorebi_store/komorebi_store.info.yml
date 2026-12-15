@@ -1,0 +1,12 @@
+name: Komorebi Store
+type: module
+description: Librería, catálogo, carrito y puente seguro con n8n.
+core_version_requirement: ^11
+package: Komorebi
+dependencies:
+  - commerce:commerce_product
+  - commerce:commerce_cart
+  - commerce:commerce_checkout
+  - commerce:commerce_payment
+  - drupal:options
+  - drupal:image

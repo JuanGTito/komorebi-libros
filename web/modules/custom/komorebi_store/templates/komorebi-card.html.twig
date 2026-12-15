@@ -1,0 +1,6 @@
+{% import '@komorebi/icons.twig' as ui %}
+<article class="book-card" data-book data-title="{{ book.title|lower }}" data-author="{{ book.author|lower }}" data-category="{{ book.category }}" data-price="{{ book.price }}" data-id="{{ book.id }}" data-badge="{{ book.badge }}">
+  <div class="book-art"><a href="{{ book.url }}" tabindex="-1" aria-hidden="true"><img src="{{ book.cover_url }}" alt="" loading="lazy" width="220" height="330"></a>{% if book.badge %}<span class="book-badge {{ book.badge == '−25%' ? 'sale' : '' }}">{{ book.badge }}</span>{% endif %}<button class="favorite-button" data-favorite="{{ book.id }}" aria-label="Guardar {{ book.title }} en favoritos" aria-pressed="false">{{ ui.icon('heart', 18) }}</button><button class="quick-add" data-add="{{ book.variation_id }}" aria-label="Añadir {{ book.title }} al carrito">+ Añadir al carrito</button></div>
+  <span class="book-category">{{ book.category }}</span><h3><a href="{{ book.url }}">{{ book.title }}</a></h3><p class="book-author">{{ book.author }}</p><div class="book-rating"><span aria-label="{{ book.rating }} de 5 estrellas">★★★★★</span><small>{{ book.rating }} <span>({{ book.reviews }})</span></small></div><div class="book-price">${{ book.price|number_format(0, ',', '.') }}{% if book.old_price %}<del>${{ book.old_price|number_format(0, ',', '.') }}</del>{% endif %}</div>
+</article>
+

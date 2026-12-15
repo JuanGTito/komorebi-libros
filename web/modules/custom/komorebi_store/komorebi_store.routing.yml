@@ -1,0 +1,74 @@
+komorebi_store.home:
+  path: '/inicio'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::home'
+    _title: 'Komorebi Libros · Tu próxima historia empieza aquí'
+  requirements:
+    _permission: 'access content'
+komorebi_store.catalog:
+  path: '/catalogo'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::catalog'
+    _title: 'Explora nuestros libros'
+  requirements:
+    _permission: 'access content'
+komorebi_store.book:
+  path: '/libro/{commerce_product}'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::book'
+    _title: 'Un libro, un nuevo mundo'
+  requirements:
+    _permission: 'access content'
+  options:
+    parameters:
+      commerce_product:
+        type: entity:commerce_product
+komorebi_store.cart:
+  path: '/mi-carrito'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::cart'
+    _title: 'Tu bolsa de historias'
+  requirements:
+    _permission: 'access content'
+komorebi_store.session:
+  path: '/api/komorebi/sesion'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::session'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+komorebi_store.api_catalog:
+  path: '/api/komorebi/catalogo'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::apiCatalog'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+komorebi_store.api_cart:
+  path: '/api/komorebi/carrito'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::apiCart'
+  requirements:
+    _permission: 'access content'
+  methods: [GET, POST]
+komorebi_store.chat:
+  path: '/api/komorebi/chat'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::chat'
+  requirements:
+    _permission: 'access content'
+  methods: [POST]
+komorebi_store.account:
+  path: '/mi-cuenta'
+  defaults:
+    _controller: '\Drupal\komorebi_store\Controller\StoreController::account'
+    _title: 'Tu espacio lector'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+komorebi_store.settings:
+  path: '/admin/config/services/komorebi'
+  defaults:
+    _form: '\Drupal\komorebi_store\Form\IntegrationSettings'
+    _title: 'Komorebi · Integraciones'
+  requirements:
+    _permission: 'administer site configuration'

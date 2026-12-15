@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for the Komorebi storefront.
+ */
+
+function komorebi_store_theme($existing, $type, $theme, $path): array {
+  return [
+    'komorebi_catalog' => ['variables' => ['books' => [], 'catalog' => FALSE, 'query' => '', 'category' => '']],
+    'komorebi_book' => ['variables' => ['book' => [], 'related' => []]],
+    'komorebi_cart' => ['variables' => ['items' => [], 'total' => 0, 'order_id' => NULL, 'mercadopago' => NULL]],
+    'komorebi_account' => ['variables' => ['name' => '', 'uid' => NULL, 'orders' => [], 'can_manage' => FALSE]],
+  ];
+}
+
+function komorebi_store_form_user_login_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $form['#action'] = \Drupal\Core\Url::fromRoute('user.login', [], ['query' => ['destination' => '/mi-cuenta']])->toString();
+}

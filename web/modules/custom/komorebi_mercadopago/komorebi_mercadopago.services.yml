@@ -1,0 +1,8 @@
+services:
+  komorebi_mercadopago.client:
+    class: Drupal\komorebi_mercadopago\MercadoPagoClient
+    arguments: ['@http_client']
+  komorebi_mercadopago.filter:
+    class: Drupal\komorebi_mercadopago\EventSubscriber\GatewayFilter
+    tags:
+      - { name: event_subscriber }

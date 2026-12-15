@@ -1,0 +1,10 @@
+<?php
+
+/**
+ * @file
+ * Installation support for Komorebi Store.
+ */
+
+function komorebi_store_install(): void {
+  \Drupal::configFactory()->getEditable('komorebi_store.settings')->set('webhook_url', '')->set('whatsapp_number', '')->save();
+}

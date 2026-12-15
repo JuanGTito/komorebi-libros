@@ -1,0 +1,10 @@
+name: Komorebi
+type: theme
+description: Una librería para perderse y encontrarse.
+core_version_requirement: ^11
+base theme: false
+libraries:
+  - komorebi/storefront
+regions:
+  content: Contenido
+  highlighted: Mensajes

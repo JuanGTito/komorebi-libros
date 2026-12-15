@@ -1,0 +1,12 @@
+komorebi_mercadopago.status:
+  path: '/pago/estado/{commerce_order}'
+  defaults:
+    _controller: '\Drupal\komorebi_mercadopago\Controller\PaymentStatus::page'
+    _title: 'Estado de tu pago'
+  requirements:
+    _custom_access: '\Drupal\commerce_checkout\Controller\CheckoutController::checkAccess'
+  options:
+    no_cache: TRUE
+    parameters:
+      commerce_order:
+        type: entity:commerce_order

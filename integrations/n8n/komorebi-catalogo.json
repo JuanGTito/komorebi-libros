@@ -1,0 +1,84 @@
+{
+  "name": "Komorebi Libros · Asistente de catálogo",
+  "active": false,
+  "nodes": [
+    {
+      "id": "komorebi-webhook",
+      "name": "Recibir consulta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "komorebi-catalogo",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "komorebi-catalogo",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "komorebi-search",
+      "name": "Consultar catálogo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// n8n Code node: run once for all items. Input comes from the authenticated webhook.\nconst body = $input.first().json.body || {};\nconst normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\nconst tokens = normalize(body.message).split(/\\s+/).filter(word => word.length > 3);\nconst products = Array.isArray(body.products) ? body.products : [];\nconst matches = products.map(product => ({\n  product,\n  score: tokens.reduce((score, word) => score + Number(normalize(product.title + ' ' + product.author + ' ' + product.category).includes(word)), 0),\n})).filter(item => item.score > 0).sort((a, b) => b.score - a.score).slice(0, 3).map(item => item.product);\nconst reply = matches.length\n  ? 'Encontré estas historias para ti: ' + matches.map(book => `${book.title}, de ${book.author} ($${Number(book.price).toLocaleString('es-CO')} COP)`).join('; ') + '.'\n  : 'Estoy conectado al catálogo de Komorebi. Busca por título, autor o categoría; por ejemplo, Murakami, ficción o infantil.';\nreturn [{ json: { reply, product_ids: matches.map(book => book.id) } }];\n"
+      }
+    },
+    {
+      "id": "komorebi-response",
+      "name": "Responder a Drupal",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        740,
+        300
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Recibir consulta": {
+      "main": [
+        [
+          {
+            "node": "Consultar catálogo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar catálogo": {
+      "main": [
+        [
+          {
+            "node": "Responder a Drupal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "pinData": {}
+}

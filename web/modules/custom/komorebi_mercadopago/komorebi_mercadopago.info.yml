@@ -1,0 +1,9 @@
+name: Komorebi Mercado Pago
+type: module
+description: Checkout Pro con verificación de pagos y firma de webhooks.
+core_version_requirement: ^11
+package: Komorebi
+dependencies:
+  - commerce:commerce_payment
+  - commerce:commerce_checkout
+  - komorebi_store:komorebi_store
